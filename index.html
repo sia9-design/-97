@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Food Corner | مطعم الأكل الكوري</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #DC143C;
+            --dark-red: #8B0000;
+            --black: #1a1a1a;
+            --dark-gray: #2d2d2d;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--black) 0%, var(--dark-gray) 100%);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(220, 20, 60, 0.3);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary-red);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--white);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-red);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--white);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(220, 20, 60, 0.4) 100%),
+                        url('ChatGPT Image Mar 30, 2026, 03_10_26 PM.png') center/cover;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            animation: bgSlideshow 5s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            background-size: cover;
+            background-position: center;
+            animation: bgFade 5s ease-in-out infinite;
+            opacity: 0;
+            z-index: -1;
+        }
+
+        @keyframes bgSlideshow {
+            0%, 45% { background-image: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(220, 20, 60, 0.4) 100%), url('ChatGPT Image Mar 30, 2026, 03_10_26 PM.png'); background-size: cover, 100% 100%; }
+            46%, 49% { background-size: cover, 115% 115%; }
+            50%, 100% { background-image: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(220, 20, 60, 0.4) 100%), url('gulfpicasso-6700c387-cef0-4433-8a43-8ae4e3327946.png'); background-size: cover, 100% 100%; }
+        }
+
+        @keyframes bgFade {
+            0%, 45% { opacity: 0; }
+            46%, 49% { opacity: 0.5; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(220, 20, 60, 0.05) 10px,
+                rgba(220, 20, 60, 0.05) 20px
+            );
+            animation: move 20s linear infinite;
+        }
+
+        @keyframes move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--primary-red);
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 span {
+            color: var(--white);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--light-gray);
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: var(--primary-red);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(220, 20, 60, 0.4);
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(220, 20, 60, 0.6);
+            background: var(--dark-red);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: var(--primary-red);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-red), var(--dark-red));
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--dark-gray);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(220, 20, 60, 0.3);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-red);
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: var(--light-gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 2rem;
+            background: var(--black);
+            border-radius: 15px;
+            border: 2px solid var(--primary-red);
+            transition: all 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(220, 20, 60, 0.4);
+        }
+
+        .feature i {
+            font-size: 3rem;
+            color: var(--primary-red);
+            margin-bottom: 1rem;
+        }
+
+        .feature h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Menu Section */
+        .menu {
+            background: var(--black);
+        }
+
+        .menu-category {
+            margin-bottom: 4rem;
+        }
+
+        .category-title {
+            font-size: 2rem;
+            color: var(--primary-red);
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--dark-red);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .category-title i {
+            font-size: 2.5rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: var(--dark-gray);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .menu-item:hover {
+            border-color: var(--primary-red);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(220, 20, 60, 0.3);
+        }
+
+        .menu-item-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--dark-red), var(--black));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 4rem;
+        }
+
+        .menu-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .menu-item-content {
+            padding: 1.5rem;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .menu-item h3 {
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+
+        .price {
+            font-size: 1.3rem;
+            color: var(--primary-red);
+            font-weight: 900;
+            background: var(--black);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+        }
+
+        .menu-item p {
+            color: var(--light-gray);
+            line-height: 1.8;
+        }
+
+        .menu-item-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--primary-red);
+            color: var(--white);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, var(--dark-gray) 0%, var(--black) 100%);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .contact-item {
+            padding: 2rem;
+        }
+
+        .contact-item i {
+            font-size: 3rem;
+            color: var(--primary-red);
+            margin-bottom: 1rem;
+        }
+
+        .contact-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .contact-item p {
+            color: var(--light-gray);
+            font-size: 1.1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .social-links a {
+            width: 60px;
+            height: 60px;
+            background: var(--dark-gray);
+            border: 2px solid var(--primary-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-red);
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-red);
+            color: var(--white);
+            transform: translateY(-5px) rotate(360deg);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            text-align: center;
+            padding: 2rem;
+            border-top: 3px solid var(--primary-red);
+        }
+
+        footer p {
+            color: var(--light-gray);
+        }
+
+        footer span {
+            color: var(--primary-red);
+            font-weight: 700;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Scroll Animation */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="logo">
+                <i class="fas fa-utensils"></i>
+                K-Food Corner
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#about">من نحن</a></li>
+                <li><a href="#menu">القائمة</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>K-Food <span>Corner</span></h1>
+            <p>أطيبُ الأطباقِ الكوريةِ الأصيلةِ في قلبِ مصر</p>
+            <a href="#menu" class="cta-button"> القائمة </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">من نحن</h2>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?w=800" alt="Korean Food">
+                </div>
+                <div class="about-text">
+                    <h2>نقدم لك تجربة كورية أصيلة</h2>
+                    <p>
+في K-Food Corner نُقدِّمُ لكَ أشهى المأكولاتِ الكوريةِ التقليديةِ والحديثةِ.
+                        معتمدة على أصالة الطعم الكوري الأصيل وجودته العالية.
+                    </p>
+                    <p>
+                        نستخدم أفضل المكونات الطازجة ونحضّر كل وجبة بمحبة وعناية
+                         لنوصلك طعم كوريا الحقيقي في كل لقمة.
+                    </p>
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-pepper-hot"></i>
+                    <h3>مذاق رائغ و أصيل</h3>
+                    <p>وصفات كورية تقليدية</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-leaf"></i>
+                    <h3>مكونات طازجة</h3>
+                    <p>جودة عالية دائماً</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h3>توصيل سريع</h3>
+                    <p>الطلب يصلك ساخن</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <h2 class="section-title">قائمة الطعام</h2>
+
+            <!-- الوجبات الأساسية -->
+            <div class="menu-category">
+                <h3 class="category-title">
+                    <i class="fas fa-fire"></i>
+                    الوجبات الأساسية
+                </h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="28c8687c1bf0acb2294a4b7575e59e62.jpg" alt="Tteokbokki">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Tteokbokki</h3>
+                                <span class="price">120 جنيه</span>
+                            </div>
+                            <p>أصابع أرز مطبوخة في صوص حار وحلو </p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="7a3299226f03908e3dbb8917e8b28a19.jpg" alt="Korean Fried Chicken">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Korean Fried Chicken</h3>
+                                <span class="price">190 جنيه</span>
+                            </div>
+                            <p>فراخ مقرمشة بصوص كوري (حار أو حلو) </p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="382f16af8eb48e7a11d238e5e497d2b3.jpg" alt="Kimbap">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Kimbap</h3>
+                                <span class="price">150 جنيه</span>
+                            </div>
+                            <p>يشبه السوشي، لكنه على الطريقة الكورية حيث يُلف الأرز مع الخضار في أعشاب بحرية.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="39bd92e435dfc608fdf33d60ee673b74.jpg" alt="Ramyeon">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Ramyeon</h3>
+                                <span class="price">90 جنيه</span>
+                            </div>
+                            <p>نودلز كورية سريعة وسهلة جدًا</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ستريت فود -->
+            <div class="menu-category">
+                <h3 class="category-title">
+                    <i class="fas fa-hotdog"></i>
+                    ستريت فود
+                </h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <span class="menu-item-badge">الأكثر مبيعاً</span>
+                        <div class="menu-item-image">
+                            <img src="d417958f5530976c830863f5a8445081.jpg" alt="Cheese Corn Dog">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Cheese Corn Dog</h3>
+                                <span class="price">70 جنيه</span>
+                            </div>
+                            <p>هوت دوج أو جبنة مقلية بعجينة ومغطاه بطبقة مقرمشة</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="8c2e40a2a1360031695d4dd65e0da137.jpg" alt="Eomuk">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Eomuk</h3>
+                                <span class="price">85 جنيه</span>
+                            </div>
+                            <p>أصابع سمك على سيخ  ساخنة</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="7f1e2b2e5ed44e61a0a2c000ee6c4d70.jpg" alt="Mandu">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Mandu</h3>
+                                <span class="price">80 جنيه</span>
+                            </div>
+                            <p>زلابية كورية محشية لحمة أو خضار</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- وجبات مشبعة -->
+            <div class="menu-category">
+                <h3 class="category-title">
+                    <i class="fas fa-drumstick-bite"></i>
+                    وجبات مشبعة
+                </h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="6534c94a9b0ec42e73b01dcc5d82ea9a.jpg" alt="Bibimbap">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Bibimbap</h3>
+                                <span class="price">150 جنيه</span>
+                            </div>
+                            <p>رز مع خضار ولحم وبيض (ويُخلط كل المكونات معًا قبل التقديم.)</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <span class="menu-item-badge">مميز</span>
+                        <div class="menu-item-image">
+                            <img src="ecf9aaf4aa9460400372d95dafc33394.jpg" alt="Bulgogi">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Bulgogi</h3>
+                                <span class="price">210 جنيه</span>
+                            </div>
+                            <p>لحم متبل مشوي بطعم حلو مميز</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- حلويات -->
+            <div class="menu-category">
+                <h3 class="category-title">
+                    <i class="fas fa-cookie-bite"></i>
+                    حلويات
+                </h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="83701161b00dff80fde6f5342d0d90c9.jpg" alt="Hotteok">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Hotteok</h3>
+                                <span class="price">65 جنيه</span>
+                            </div>
+                            <p>فطير كوري محشي سكر ومكسرات (حلو جدًا )</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- مشروبات -->
+            <div class="menu-category">
+                <h3 class="category-title">
+                    <i class="fas fa-glass-whiskey"></i>
+                    مشروبات
+                </h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="5c20c52f9197e590194e706bbf27fce7.jpg" alt="Soft Drinks">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>مشروبات غازية</h3>
+                                <span class="price">40 جنيه</span>
+                            </div>
+                            <p>مشروبات غازية متنوعة</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="606a841a-3721-45df-a6f4-c0b6eaf647c6.png" alt="Korean Tea">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>شاي كوري</h3>
+                                <span class="price">45 جنيه</span>
+                            </div>
+                            <p>شاي كوري تقليدي</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">تواصل معنا</h2>
+            <div class="contact-content">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>العنوان</h3>
+                    <p>القاهرة، مصر</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <h3>التليفون</h3>
+                    <p>01234567890</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <h3>مواعيد العمل</h3>
+                    <p>يومياً من 12 ظهراً حتى 12 منتصف الليل</p>
+                </div>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 <span>K-Food Corner</span> 🔥</p>
+    </footer>
+
+    <script>
+        // Scroll Reveal Animation
+        const scrollReveal = () => {
+            const elements = document.querySelectorAll('.menu-item, .feature, .contact-item');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', scrollReveal);
+        window.addEventListener('load', scrollReveal);
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.background = 'var(--dark-gray)';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.padding = '2rem';
+            navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.3)';
+        });
+    </script>
+
+</body>
+</html>
